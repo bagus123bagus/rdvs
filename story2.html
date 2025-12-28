@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadVerse+ | Digital Reading Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="https://cdn.glitch.global/4554a6c6-c969-4bdc-a1d3-b5314ea51051/favicon-logo.jpg?1744545778555" type="image/png" />
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="#" class="sidebar-logo" id="sidebarLogo">
+        <i class="fas fa-book-open" style="color: #00ffdd;"></i>
+        <span class="sidebar-logo-text">ReadVerse+</span>
+      </a>
+      <button class="sidebar-collapse" id="sidebarCollapse">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+    </div>
+    
+    <nav class="sidebar-menu">
+      <ul>
+        <li class="menu-title">Main</li>
+        <li>
+          <a href="#" class="active" id="homeLink">
+            <i class="fas fa-home"></i>
+            <span class="nav-link-text">Home</span>
+          </a>
+        </li>
+        
+        <li class="menu-title">Discover</li>
+        <li>
+          <a href="#" id="favoritesLink">
+            <i class="fas fa-heart"></i>
+            <span class="nav-link-text">Favorites</span>
+            <span class="badge" id="favoritesBadge">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" id="createLink">
+            <i class="fas fa-plus-circle"></i>
+            <span class="nav-link-text">Create Story</span>
+          </a>
+        </li>
+        
+        <li class="menu-title">Information</li>
+        <li>
+          <a href="#" id="featuresLink">
+            <i class="fas fa-star"></i>
+            <span class="nav-link-text">Features</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" id="aboutLink">
+            <i class="fas fa-info-circle"></i>
+            <span class="nav-link-text">About</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <button class="btn btn-outline" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span class="logout-text">Logout</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="main-content" id="mainContent">
+    <header>
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="logo" id="homeButton">
+          <i class="fas fa-book-open" style="color: #00ffdd;"></i>
+          <span>ReadVerse+</span>
+          <span class="beta-tag">BETA</span>
+        </div>
+      </div>
+      
+      <div class="user-actions">
+        <div class="header-search">
+          <input type="text" placeholder="Search stories..." id="headerSearch">
+          <i class="fas fa-search"></i>
+        </div>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span id="usernameDisplay">User</span>
+          <div class="user-dropdown">
+            <a href="#" id="dropdownProfile"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" id="dropdownSettings"><i class="fas fa-cog"></i> Settings</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" id="dropdownLogout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="content-section active" id="homeContent">
+        <div class="welcome-banner animate__animated animate__fadeIn">
+          <div class="welcome-text">
+            <h1>Welcome back, <span id="welcomeUsername">Reader</span>!</h1>
+            <p>Discover amazing stories or create your own masterpiece.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn btn-primary" id="exploreBtn">
+              <i class="fas fa-compass"></i> Explore
+            </button>
+            <button class="btn btn-secondary" id="createBtn">
+              <i class="fas fa-pen-nib"></i> Create
+            </button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all"><b>ALL</b></button>
+            <button class="filter-btn" data-filter="fantasy">Fantasy</button>
+            <button class="filter-btn" data-filter="mystery">Mystery</button>
+            <button class="filter-btn" data-filter="adventure">Adventure</button>
+            <button class="filter-btn" data-filter="sci-fi">Sci-Fi</button>
+            <button class="filter-btn" data-filter="romance">Romance</button>
+            <button class="filter-btn" data-filter="horror">Horror</button>
+          </div>
+          <button class="create-story-btn" id="showCreateFormBtn">
+            <i class="fas fa-plus"></i> Create Story
+          </button>
+        </div>
+
+        <div class="stats-container">
+          <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s">
+            <div class="stat-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="totalBooks">0</h3>
+              <p>Total Stories</p>
+            </div>
+            <div class="stat-trend up">
+              <i class="fas fa-arrow-up"></i> 12%
+            </div>
+          </div>
+          <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+            <div class="stat-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="favoriteBooks">0</h3>
+              <p>Your Favorites</p>
+            </div>
+            <div class="stat-trend up">
+              <i class="fas fa-arrow-up"></i> 5%
+            </div>
+          </div>
+          <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="userStoriesCount">0</h3>
+              <p>User Stories</p>
+            </div>
+            <div class="stat-trend up">
+              <i class="fas fa-arrow-up"></i> 8%
+            </div>
+          </div>
+          <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="readingTime">0h</h3>
+              <p>Reading Time</p>
+            </div>
+            <div class="stat-trend up">
+              <i class="fas fa-arrow-up"></i> 15%
+            </div>
+          </div>
+        </div>
+
+        <div class="search-filter">
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              class="search-bar"
+              id="searchInput"
+              placeholder="Search stories by title, author, or description..."
+            />
+            <button class="search-clear" id="clearSearch">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="sort-options">
+            <select id="sortSelect" class="sort-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="title">Title A-Z</option>
+              <option value="popular">Most Popular</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 class="stories-category">
+          <i class="fas fa-crown"></i> Original Stories
+          <span class="category-count" id="originalCount">0</span>
+        </h3>
+        <div class="book-grid" id="originalBooksContainer"></div>
+
+        <h3 class="stories-category">
+          <i class="fas fa-users"></i> Community Stories
+          <span class="category-count" id="userCount">0</span>
+        </h3>
+        <div class="book-grid" id="userBooksContainer"></div>
+      </div>
+
+      <div class="content-section" id="createContent">
+        <div class="section-header">
+          <h2 class="section-title">Create Your Story</h2>
+          <div class="section-subtitle">Share your imagination with the world</div>
+        </div>
+        
+        <div class="create-form animate__animated animate__fadeIn">
+          <form id="storyForm">
+            <div class="form-row">
+              <div class="form-group form-group-wide">
+                <label for="storyTitle" class="form-label">
+                  <i class="fas fa-heading"></i> Story Title
+                </label>
+                <input
+                  type="text"
+                  id="storyTitle"
+                  class="form-control"
+                  placeholder="Enter your captivating story title"
+                  required
+                />
+                <div class="form-hint">Choose a title that captures your story's essence</div>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="storyAuthor" class="form-label">
+                  <i class="fas fa-user-pen"></i> Author Name
+                </label>
+                <input
+                  type="text"
+                  id="storyAuthor"
+                  class="form-control"
+                  placeholder="Your name or pen name"
+                  value=""
+                />
+              </div>
+              
+              <div class="form-group">
+                <label for="storyGenre" class="form-label">
+                  <i class="fas fa-tags"></i> Genre
+                </label>
+                <select id="storyGenre" class="form-select" required>
+                  <option value="">Select a genre</option>
+                  <option value="fantasy">Fantasy</option>
+                  <option value="mystery">Mystery</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="sci-fi">Science Fiction</option>
+                  <option value="romance">Romance</option>
+                  <option value="horror">Horror</option>
+                  <option value="thriller">Thriller</option>
+                  <option value="drama">Drama</option>
+                  <option value="comedy">Comedy</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="storyCover" class="form-label">
+                <i class="fas fa-image"></i> Cover Image
+              </label>
+              <div class="upload-area" id="uploadArea">
+                <input
+                  type="file"
+                  id="storyCover"
+                  class="form-file-input"
+                  accept="image/*"
+                />
+                <div class="upload-content">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Drag & drop your cover image or <span>browse</span></p>
+                  <p class="upload-hint">Recommended: 600×800px, JPG or PNG</p>
+                </div>
+                <div class="form-file-preview" id="coverPreview"></div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="storyDescription" class="form-label">
+                <i class="fas fa-align-left"></i> Description
+              </label>
+              <textarea
+                id="storyDescription"
+                class="form-control"
+                placeholder="Write a compelling description of your story..."
+                rows="3"
+                required
+              ></textarea>
+              <div class="char-counter">
+                <span id="descCharCount">0</span>/300 characters
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="storyContent" class="form-label">
+                <i class="fas fa-book-open"></i> Story Content
+              </label>
+              <div class="editor-toolbar">
+                <button type="button" class="editor-btn" data-command="bold"><i class="fas fa-bold"></i></button>
+                <button type="button" class="editor-btn" data-command="italic"><i class="fas fa-italic"></i></button>
+                <button type="button" class="editor-btn" data-command="underline"><i class="fas fa-underline"></i></button>
+                <div class="toolbar-divider"></div>
+                <button type="button" class="editor-btn" data-command="insertUnorderedList"><i class="fas fa-list-ul"></i></button>
+                <button type="button" class="editor-btn" data-command="insertOrderedList"><i class="fas fa-list-ol"></i></button>
+                <div class="toolbar-divider"></div>
+                <button type="button" class="editor-btn" data-command="formatBlock" data-value="h2"><i class="fas fa-heading"></i> H2</button>
+                <button type="button" class="editor-btn" data-command="formatBlock" data-value="blockquote"><i class="fas fa-quote-right"></i></button>
+              </div>
+              <textarea
+                id="storyContent"
+                class="form-control story-editor"
+                placeholder="Start writing your amazing story here..."
+                rows="12"
+                required
+              ></textarea>
+              <div class="char-counter">
+                <span id="contentCharCount">0</span>/10,000 characters
+              </div>
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="previewBtn">
+                <i class="fas fa-eye"></i> Preview
+              </button>
+              <button type="button" class="btn btn-secondary" id="saveDraftBtn">
+                <i class="fas fa-save"></i> Save Draft
+              </button>
+              <button type="submit" class="btn btn-primary submit-btn">
+                <i class="fas fa-paper-plane"></i> Publish Story
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="content-section" id="featuresContent">
+        <div class="section-header">
+          <h2 class="section-title">Features</h2>
+          <div class="section-subtitle">Everything you need for an amazing reading experience</div>
+        </div>
+        
+        <div class="features-grid">
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <h3 class="feature-title">Extensive Library</h3>
+            <p class="feature-desc">Access thousands of stories across multiple genres, from classics to contemporary works.</p>
+            <a href="#" class="feature-link">Explore Library <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="feature-title">Personal Library</h3>
+            <p class="feature-desc">Save favorites, create reading lists, and track your progress across all stories.</p>
+            <a href="#" class="feature-link">Your Library <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-pen-nib"></i>
+            </div>
+            <h3 class="feature-title">Create & Publish</h3>
+            <p class="feature-desc">Write and publish your own stories with our intuitive editor and formatting tools.</p>
+            <a href="#" class="feature-link">Start Writing <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-moon"></i>
+            </div>
+            <h3 class="feature-title">Smart Reading</h3>
+            <p class="feature-desc">Dark/Light modes, adjustable fonts, and reading progress tracking for comfort.</p>
+            <a href="#" class="feature-link">Customize <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3 class="feature-title">Cross-Platform</h3>
+            <p class="feature-desc">Seamless experience on all devices with automatic sync and offline reading.</p>
+            <a href="#" class="feature-link">Download App <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="feature-title">Insights & Stats</h3>
+            <p class="feature-desc">Track reading habits, discover trends, and get personalized recommendations.</p>
+            <a href="#" class="feature-link">View Insights <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3 class="feature-title">Community</h3>
+            <p class="feature-desc">Discuss stories, share reviews, and connect with fellow readers and writers.</p>
+            <a href="#" class="feature-link">Join Community <i class="fas fa-arrow-right"></i></a>
+          </div>
+          
+          <div class="feature-card animate__animated" data-animation="fadeInUp">
+            <div class="feature-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <h3 class="feature-title">Weekly Challenges</h3>
+            <p class="feature-desc">Participate in writing challenges, win prizes, and get featured on our platform.</p>
+            <a href="#" class="feature-link">View Challenges <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-section" id="aboutContent">
+        <div class="section-header">
+          <h2 class="section-title">About ReadVerse+</h2>
+          <div class="section-subtitle">Redefining digital reading experiences</div>
+        </div>
+        
+        <div class="about-content animate__animated animate__fadeIn">
+          <div class="about-header">
+            <div class="about-logo">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <div class="about-title-container">
+              <h1 class="about-title">ReadVerse+</h1>
+              <p class="about-version">Version 2.0 • Digital Reading Platform</p>
+              <div class="about-tags">
+                <span class="about-tag"><i class="fas fa-globe"></i> Worldwide</span>
+                <span class="about-tag"><i class="fas fa-users"></i> 50K+ Readers</span>
+                <span class="about-tag"><i class="fas fa-book"></i> 10K+ Stories</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="about-mission">
+            <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+            <p class="about-text">
+              ReadVerse+ is a modern digital reading platform designed to spark a love for reading through an engaging and visually appealing experience. We believe everyone has a story to tell and deserves access to amazing stories.
+            </p>
+          </div>
+          
+          <div class="about-values">
+            <h3><i class="fas fa-star"></i> Our Values</h3>
+            <div class="values-grid">
+              <div class="value-card">
+                <div class="value-icon">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <h4>Innovation</h4>
+                <p>Continuously improving the reading experience with cutting-edge technology.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h4>Community</h4>
+                <p>Building a supportive environment for readers and writers to connect.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon">
+                  <i class="fas fa-gem"></i>
+                </div>
+                <h4>Quality</h4>
+                <p>Curating high-quality content and maintaining excellent user experience.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon">
+                  <i class="fas fa-universal-access"></i>
+                </div>
+                <h4>Accessibility</h4>
+                <p>Making reading accessible to everyone, everywhere, on any device.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="about-details">
+            <div class="detail-card">
+              <p class="detail-title">Created & Developed By</p>
+              <p class="detail-value">GishhGNTG</p>
+              <div class="detail-social">
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+              </div>
+            </div>
+            
+            <div class="detail-card">
+              <p class="detail-title">Platform Statistics</p>
+              <div class="stats-list">
+                <div class="stat-item">
+                  <span class="stat-label">Active Readers</span>
+                  <span class="stat-number">50,000+</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Published Stories</span>
+                  <span class="stat-number">10,000+</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Countries</span>
+                  <span class="stat-number">150+</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="detail-card">
+              <p class="detail-title">Technologies Used</p>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">LocalStorage</span>
+                <span class="tech-tag">Font Awesome</span>
+                <span class="tech-tag">Animate.css</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="about-cta">
+            <h3>Join Our Growing Community</h3>
+            <p>Start reading, writing, and connecting with fellow story enthusiasts today.</p>
+            <div class="cta-buttons">
+              <button class="btn btn-primary" id="joinCommunityBtn">
+                <i class="fas fa-user-plus"></i> Join Community
+              </button>
+              <button class="btn btn-secondary" id="contactUsBtn">
+                <i class="fas fa-envelope"></i> Contact Us
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Loading...</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
